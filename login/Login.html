@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Folio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/folio.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[1024px] flex flex-col items-center justify-center px-page-margin py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-[420px] flex flex-col gap-gutter-lg">
+
+      <!-- Brand Mark -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <a href="../home-page/HomePage.html" class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-lg" data-design-text-token="headline-lg">F</a>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Sign in to Folio</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Welcome back. Enter your details to continue.</p>
+      </div>
+
+      <!-- Auth Card -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <form id="login-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Email or handle</label>
+            <input id="login-email" type="text" required autocomplete="username" placeholder="clara@folio.social" class="w-full rounded bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 transition-colors duration-state-change">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="login-password" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Password</label>
+              <a href="#forgot" id="forgot-link" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full rounded bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm pr-10 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 transition-colors duration-state-change">
+              <button type="button" id="toggle-password" aria-label="Show password" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <input id="remember-me" type="checkbox" checked class="rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <label for="remember-me" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Keep me signed in</label>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign in</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">or</span>
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../home-page/HomePage.html" id="passkey-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">passkey</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Passkey</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Switch to Register -->
+      <p class="text-center font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        New to Folio? <a href="../register/Register.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Create an account</a>
+      </p>
+
+    </div>
+  </main>
+
+  <script src="../assets/js/folio.js"></script>
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password');
+      const pwdInput = document.getElementById('login-password');
+      if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isPwd = pwdInput.type === 'password';
+          pwdInput.type = isPwd ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+          toggleBtn.querySelector('.material-symbols-outlined').textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      const form = document.getElementById('login-form');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const emailOrHandle = document.getElementById('login-email').value;
+          const password = document.getElementById('login-password').value;
+          let errEl = document.getElementById('login-error');
+          if (errEl) errEl.remove();
+          try {
+            await FolioApp.loginUser(emailOrHandle, password, false);
+            window.location.href = '../home-page/HomePage.html';
+          } catch (err) {
+            errEl = document.createElement('p');
+            errEl.id = 'login-error';
+            errEl.className = 'font-body text-body-md text-light-error bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs rounded';
+            errEl.textContent = err.message || 'Sign in failed.';
+            form.prepend(errEl);
+          }
+        });
+      }
+
+      const passkeyBtn = document.getElementById('passkey-btn');
+      if (passkeyBtn) {
+        passkeyBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          await FolioApp.loginUser('@claravance', '', true);
+          window.location.href = '../home-page/HomePage.html';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

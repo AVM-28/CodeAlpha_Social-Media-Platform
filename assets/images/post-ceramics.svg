@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" fill="#F2EFEA"/>
+  <!-- Wooden shelf -->
+  <rect x="70" y="300" width="660" height="24" rx="3" fill="#B78E65"/>
+  <rect x="70" y="324" width="660" height="14" fill="#8E6A47"/>
+  <!-- Terracotta bowl 1 -->
+  <path d="M150 230 C150 285, 290 285, 290 230 Z" fill="#C46A4A"/>
+  <ellipse cx="220" cy="230" rx="70" ry="12" fill="#A95437"/>
+  <!-- Speckled stoneware bowl 2 -->
+  <path d="M325 215 C325 285, 495 285, 495 215 Z" fill="#EAE5DC" stroke="#CFC8BC" stroke-width="2"/>
+  <ellipse cx="410" cy="215" rx="85" ry="14" fill="#D8D2C7"/>
+  <circle cx="380" cy="250" r="2" fill="#7D756A"/><circle cx="425" cy="260" r="2" fill="#7D756A"/>
+  <circle cx="445" cy="242" r="1.5" fill="#7D756A"/><circle cx="395" cy="272" r="1.5" fill="#7D756A"/>
+  <!-- Tall vase 3 -->
+  <path d="M555 155 C540 200, 535 285, 555 300 L635 300 C655 285, 650 200, 635 155 Z" fill="#D8C3A8"/>
+  <ellipse cx="595" cy="155" rx="40" ry="8" fill="#BFA88B"/>
+</svg>

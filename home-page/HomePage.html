@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomePage — Folio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/folio.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] max-w-[1240px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-[240px_minmax(0,620px)_300px] justify-center gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail -->
+    <aside class="hidden lg:flex flex-col justify-between py-gutter-lg sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md" data-design-text-token="headline-md">F</span>
+          <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Folio</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../home-page/HomePage.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../search-page/SearchPage.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Search</span>
+          </a>
+          <a href="../profile-page/ProfilePage.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+
+        <button id="rail-compose-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">New post</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../profile-page/ProfilePage.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Clara Vance avatar" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container shrink-0">
+            <img data-rail-user-avatar src="../assets/images/avatar-clara.jpg" alt="Clara Vance" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0">
+            <p data-rail-user-name class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Clara Vance</p>
+            <p data-rail-user-handle class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@claravance</p>
+          </div>
+        </a>
+        <a href="../login/Login.html" data-logout-link class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Switch account</a>
+      </div>
+    </aside>
+
+    <!-- Main Central Feed -->
+    <main class="py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Mobile Top Bar -->
+      <header class="flex lg:hidden items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md">F</span>
+          <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Folio</span>
+        </a>
+        <nav class="flex items-center gap-gutter-md">
+          <a href="../home-page/HomePage.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Home</a>
+          <a href="../search-page/SearchPage.html" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Search</a>
+          <a href="../profile-page/ProfilePage.html" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Profile</a>
+        </nav>
+      </header>
+
+      <!-- Feed Header & Tabs -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Home</h1>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Saturday · Dec 19</span>
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Feed stream" class="flex items-center border-b border-light-outline-variant gap-gutter-lg">
+            <button role="tab" id="tab-for-you" aria-selected="true" tabindex="0" data-feed-filter="all" class="feed-tab pb-gutter-sm border-b-2 border-light-primary text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">For you</span>
+            </button>
+            <button role="tab" id="tab-following" aria-selected="false" tabindex="-1" data-feed-filter="following" class="feed-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Following</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inline Post Composer -->
+      <section aria-label="Create a post" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex gap-gutter-md">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Clara Vance" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container shrink-0">
+          <img data-rail-user-avatar src="../assets/images/avatar-clara.jpg" alt="Clara Vance" class="w-full h-full object-cover">
+        </div>
+        <form id="post-composer-form" class="flex-1 flex flex-col gap-gutter-sm">
+          <textarea id="composer-input" rows="2" placeholder="Share a note, quote, or weekend pick..." aria-label="Write a new post" class="w-full resize-none bg-transparent border-0 p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0"></textarea>
+
+          <div id="composer-image-preview" hidden class="relative rounded border border-light-outline-variant overflow-hidden">
+            <img id="composer-preview-img" src="" alt="Selected attachment preview" class="w-full h-48 object-cover">
+            <button type="button" id="composer-remove-img" aria-label="Remove photo" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-light-inverse-surface/80 text-light-inverse-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <input id="composer-file-input" type="file" accept="image/*" hidden>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" id="composer-add-photo" aria-label="Add photo" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">image</span>
+              </button>
+              <button type="button" id="composer-add-tag" aria-label="Add topic tag" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span>
+              </button>
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Post</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feed Stream -->
+      <section id="feed-stream" aria-label="Posts feed" class="flex flex-col gap-gutter-md"></section>
+    </main>
+
+    <!-- Quiet Right Discovery Rail -->
+    <aside class="hidden lg:flex flex-col gap-gutter-lg py-gutter-lg sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Who to follow -->
+      <section aria-label="Who to follow" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Who to follow</h2>
+          <a href="../search-page/SearchPage.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">See all</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-sana.svg" alt="Sana Patel" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Sana Patel</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@sanapatel</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@sanapatel" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Follow</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-julian.jpg" alt="Julian Mercer" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Julian Mercer</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@julianmercer</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@julianmercer" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Follow</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-marcus.svg" alt="Marcus Klein" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Marcus Klein</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@marcusk</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@marcusk" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Following</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trending Topics -->
+      <section aria-label="Trending topics" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trending topics</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../search-page/SearchPage.html?q=%23WeekendReading" class="flex items-center justify-between py-gutter-xs hover:bg-light-surface-container-low px-gutter-xs rounded transition-colors duration-state-change">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">#WeekendReading</span>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">2.1k posts</span>
+          </a>
+          <a href="../search-page/SearchPage.html?q=%23AnalogFilm" class="flex items-center justify-between py-gutter-xs hover:bg-light-surface-container-low px-gutter-xs rounded transition-colors duration-state-change">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">#AnalogFilm</span>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">1.4k posts</span>
+          </a>
+          <a href="../search-page/SearchPage.html?q=%23Ceramics" class="flex items-center justify-between py-gutter-xs hover:bg-light-surface-container-low px-gutter-xs rounded transition-colors duration-state-change">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">#Ceramics</span>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">890 posts</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="../assets/js/folio.js"></script>
+  <script>
+    (async function () {
+      if (!FolioApp.requireAuth()) return;
+      const feedStream = document.getElementById('feed-stream');
+      let activeFilter = 'all';
+      let pendingImageData = '';
+
+      function renderFeed() {
+        const state = FolioApp.getState();
+        const current = FolioApp.getCurrentUser();
+        feedStream.innerHTML = '';
+
+        const feedPosts = state.posts.filter((p) => !p.searchOnly && !p.profileSeed);
+        feedPosts.forEach((post) => {
+          const isOwn = post.authorHandle === current.handle;
+          const isFollowing = FolioApp.isFollowing(post.authorHandle);
+          if (activeFilter === 'following' && !isFollowing && !isOwn) return;
+          feedStream.appendChild(FolioApp.renderPostCard(post));
+        });
+
+        if (!feedStream.children.length) {
+          const empty = document.createElement('div');
+          empty.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant';
+          empty.textContent = 'No posts from followed accounts yet. Follow someone on the right or switch to For you.';
+          feedStream.appendChild(empty);
+        }
+      }
+
+      await FolioApp.init();
+      FolioApp.syncRailUser();
+      ['@sanapatel', '@marcusk', '@julianmercer'].forEach((h) => FolioApp.syncFollowButtons(h));
+      renderFeed();
+
+      FolioApp.bindGlobalPostActions((eventType) => {
+        if (eventType === 'follow' && activeFilter === 'following') {
+          renderFeed();
+        }
+      });
+
+      // Feed Tabs (For you / Following)
+      document.querySelectorAll('.feed-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.feed-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'text-light-on-surface');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-light-primary', 'text-light-on-surface');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          activeFilter = tab.dataset.feedFilter || 'all';
+          renderFeed();
+        });
+      });
+
+      // Focus composer from rail button
+      const railBtn = document.getElementById('rail-compose-btn');
+      const composerInput = document.getElementById('composer-input');
+      if (railBtn && composerInput) {
+        railBtn.addEventListener('click', () => composerInput.focus());
+      }
+
+      // Photo attachment & #tag helper in composer
+      const addPhotoBtn = document.getElementById('composer-add-photo');
+      const fileInput = document.getElementById('composer-file-input');
+      const previewWrap = document.getElementById('composer-image-preview');
+      const previewImg = document.getElementById('composer-preview-img');
+      const removeImgBtn = document.getElementById('composer-remove-img');
+      const addTagBtn = document.getElementById('composer-add-tag');
+      const sampleTags = ['#WeekendReading', '#AnalogFilm', '#Ceramics'];
+      let tagIdx = 0;
+
+      if (addPhotoBtn && fileInput) {
+        addPhotoBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            pendingImageData = String(reader.result || '');
+            previewImg.src = pendingImageData;
+            previewWrap.hidden = false;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (removeImgBtn) {
+        removeImgBtn.addEventListener('click', () => {
+          pendingImageData = '';
+          previewImg.src = '';
+          previewWrap.hidden = true;
+          if (fileInput) fileInput.value = '';
+        });
+      }
+
+      if (addTagBtn && composerInput) {
+        addTagBtn.addEventListener('click', () => {
+          const tag = sampleTags[tagIdx % sampleTags.length];
+          tagIdx += 1;
+          const prefix = composerInput.value && !composerInput.value.endsWith(' ') ? ' ' : '';
+          composerInput.value += prefix + tag + ' ';
+          composerInput.focus();
+        });
+      }
+
+      // Live Post Composer
+      const composerForm = document.getElementById('post-composer-form');
+      if (composerForm && composerInput) {
+        composerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const text = composerInput.value.trim();
+          if (!text && !pendingImageData) return;
+          await FolioApp.createPost({ body: text, image: pendingImageData });
+          composerInput.value = '';
+          pendingImageData = '';
+          previewImg.src = '';
+          previewWrap.hidden = true;
+          if (fileInput) fileInput.value = '';
+          renderFeed();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

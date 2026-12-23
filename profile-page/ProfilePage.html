@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page — Folio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/folio.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] max-w-[1240px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-[240px_minmax(0,620px)_300px] justify-center gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail -->
+    <aside class="hidden lg:flex flex-col justify-between py-gutter-lg sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md" data-design-text-token="headline-md">F</span>
+          <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Folio</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../search-page/SearchPage.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Search</span>
+          </a>
+          <a href="../profile-page/ProfilePage.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+
+        <a href="../home-page/HomePage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">New post</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../profile-page/ProfilePage.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Clara Vance avatar" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container shrink-0">
+            <img data-rail-user-avatar src="../assets/images/avatar-clara.jpg" alt="Clara Vance" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0">
+            <p data-rail-user-name class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Clara Vance</p>
+            <p data-rail-user-handle class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@claravance</p>
+          </div>
+        </a>
+        <a href="../login/Login.html" data-logout-link class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Switch account</a>
+      </div>
+    </aside>
+
+    <!-- Main Profile Column -->
+    <main class="py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Mobile Top Bar -->
+      <header class="flex lg:hidden items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md">F</span>
+          <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Folio</span>
+        </a>
+        <nav class="flex items-center gap-gutter-md">
+          <a href="../home-page/HomePage.html" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Home</a>
+          <a href="../search-page/SearchPage.html" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Search</a>
+          <a href="../profile-page/ProfilePage.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Profile</a>
+        </nav>
+      </header>
+
+      <!-- Profile Header Card -->
+      <section aria-label="User profile" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="h-44 w-full bg-light-surface-container overflow-hidden">
+          <img src="../assets/images/cover-plaster.svg" alt="Morning light shadows across plaster wall" class="w-full h-full object-cover">
+        </div>
+
+        <div class="px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-end justify-between -mt-10">
+            <button type="button" id="edit-avatar-btn" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Edit avatar" class="relative w-20 h-20 rounded-full overflow-hidden border-2 border-light-surface-container-lowest bg-light-surface-container flex items-center justify-center group">
+              <img id="profile-avatar-img" src="../assets/images/avatar-clara.jpg" alt="Clara Vance" class="w-full h-full object-cover">
+              <span class="absolute inset-0 bg-light-inverse-surface/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-state-change" aria-hidden="true">
+                <span class="material-symbols-outlined text-light-inverse-on-surface text-[20px]">photo_camera</span>
+              </span>
+            </button>
+            <input id="avatar-file-input" type="file" accept="image/*" hidden>
+
+            <button id="edit-profile-toggle" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Edit profile</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="profile-name" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface">Clara Vance</h1>
+            <p id="profile-handle" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">@claravance</p>
+          </div>
+
+          <p id="profile-bio" class="font-body text-body-lg text-light-on-surface text-pretty max-w-prose" data-design-text-token="body-lg">
+            Bookbinder, essay reader, and weekend filmgoer in Portland. Collecting quiet corners and good sentences.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant font-mono text-mono-sm">
+            <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="mono-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span id="profile-location">Portland, OR</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="mono-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span id="profile-joined">Joined March 2024</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-lg pt-gutter-xs">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <span id="following-count" class="font-mono text-mono-sm text-light-on-surface font-semibold tabular-nums">418</span> Following
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <span id="followers-count" class="font-mono text-mono-sm text-light-on-surface font-semibold tabular-nums">1,284</span> Followers
+            </p>
+          </div>
+
+          <!-- Inline Edit Profile Drawer (hidden by default) -->
+          <form id="edit-profile-form" hidden class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Display name</span>
+              <input id="edit-name-input" type="text" value="Clara Vance" class="rounded bg-light-surface border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Bio</span>
+              <textarea id="edit-bio-input" rows="2" class="rounded bg-light-surface border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">Bookbinder, essay reader, and weekend filmgoer in Portland. Collecting quiet corners and good sentences.</textarea>
+            </label>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" id="cancel-edit-btn" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Cancel</button>
+              <button type="submit" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Save profile</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Profile Content Tabs -->
+      <section aria-label="Profile activity" class="flex flex-col gap-gutter-md">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Profile sections" class="flex items-center border-b border-light-outline-variant gap-gutter-lg">
+            <button role="tab" aria-selected="true" data-profile-tab="posts" class="profile-tab pb-gutter-sm border-b-2 border-light-primary text-light-on-surface">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Posts</span>
+            </button>
+            <button role="tab" aria-selected="false" data-profile-tab="likes" class="profile-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Likes</span>
+            </button>
+            <button role="tab" aria-selected="false" data-profile-tab="media" class="profile-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Media</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Posts Panel -->
+        <div id="panel-posts" class="flex flex-col gap-gutter-md"></div>
+
+        <!-- Likes Panel -->
+        <div id="panel-likes" hidden class="flex flex-col gap-gutter-md"></div>
+
+        <!-- Media Grid Panel -->
+        <div id="panel-media" hidden class="grid grid-cols-2 gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <!-- Quiet Right Discovery Rail -->
+    <aside class="hidden lg:flex flex-col gap-gutter-lg py-gutter-lg sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <section aria-label="Who to follow" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Who to follow</h2>
+          <a href="../search-page/SearchPage.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">See all</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-sana.svg" alt="Sana Patel" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Sana Patel</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@sanapatel</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@sanapatel" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Follow</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-julian.jpg" alt="Julian Mercer" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Julian Mercer</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@julianmercer</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@julianmercer" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Follow</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="../assets/js/folio.js"></script>
+  <script>
+    (async function () {
+      if (!FolioApp.requireAuth()) return;
+      const panelPosts = document.getElementById('panel-posts');
+      const panelLikes = document.getElementById('panel-likes');
+      const panelMedia = document.getElementById('panel-media');
+
+      function renderProfileHeader() {
+        const user = FolioApp.getCurrentUser();
+        document.getElementById('profile-name').textContent = user.name;
+        document.getElementById('profile-handle').textContent = user.handle;
+        document.getElementById('profile-bio').textContent = user.bio || '';
+        document.getElementById('profile-location').textContent = user.location || 'Portland, OR';
+        document.getElementById('profile-joined').textContent = user.joined || 'Joined March 2024';
+        document.getElementById('following-count').textContent = Number(user.followingCount || 418).toLocaleString();
+        document.getElementById('followers-count').textContent = Number(user.followers || 1284).toLocaleString();
+        document.getElementById('profile-avatar-img').src = user.avatar;
+        document.getElementById('profile-avatar-img').alt = user.name;
+        document.getElementById('edit-name-input').value = user.name;
+        document.getElementById('edit-bio-input').value = user.bio || '';
+      }
+
+      function renderProfilePanels() {
+        const state = FolioApp.getState();
+        const user = FolioApp.getCurrentUser();
+
+        panelPosts.innerHTML = '';
+        const myPosts = state.posts.filter((p) => p.authorHandle === user.handle);
+        if (myPosts.length) {
+          myPosts.forEach((p) => panelPosts.appendChild(FolioApp.renderPostCard(p)));
+        } else {
+          panelPosts.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">No posts yet. Share your first note from Home!</div>';
+        }
+
+        panelLikes.innerHTML = '';
+        const likedPosts = state.posts.filter((p) => p.liked);
+        if (likedPosts.length) {
+          likedPosts.forEach((p) => panelLikes.appendChild(FolioApp.renderPostCard(p)));
+        } else {
+          panelLikes.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">No liked posts yet.</div>';
+        }
+
+        panelMedia.innerHTML = '';
+        const mediaPosts = state.posts.filter((p) => p.image);
+        mediaPosts.forEach((p) => {
+          const img = document.createElement('img');
+          img.src = p.image;
+          img.alt = p.imageAlt || 'Post media';
+          img.className = 'w-full h-48 object-cover rounded border border-light-outline-variant';
+          panelMedia.appendChild(img);
+        });
+      }
+
+      await FolioApp.init();
+      FolioApp.syncRailUser();
+      renderProfileHeader();
+      renderProfilePanels();
+      ['@sanapatel', '@marcusk', '@julianmercer'].forEach((h) => FolioApp.syncFollowButtons(h));
+
+      FolioApp.bindGlobalPostActions((eventType) => {
+        if (eventType === 'follow') {
+          const user = FolioApp.getCurrentUser();
+          document.getElementById('following-count').textContent = Number(user.followingCount || 418).toLocaleString();
+        }
+        if (eventType === 'like') {
+          renderProfilePanels();
+        }
+      });
+
+      // Profile Tabs
+      document.querySelectorAll('.profile-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.profile-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'text-light-on-surface');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-light-primary', 'text-light-on-surface');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+
+          const target = tab.dataset.profileTab;
+          panelPosts.hidden = target !== 'posts';
+          panelLikes.hidden = target !== 'likes';
+          panelMedia.hidden = target !== 'media';
+        });
+      });
+
+      // Inline Edit Profile
+      const editToggle = document.getElementById('edit-profile-toggle');
+      const editForm = document.getElementById('edit-profile-form');
+      const cancelBtn = document.getElementById('cancel-edit-btn');
+      if (editToggle && editForm) {
+        editToggle.addEventListener('click', () => {
+          editForm.hidden = !editForm.hidden;
+        });
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => {
+            editForm.hidden = true;
+          });
+        }
+        editForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await FolioApp.updateCurrentProfile({
+            name: document.getElementById('edit-name-input').value,
+            bio: document.getElementById('edit-bio-input').value
+          });
+          renderProfileHeader();
+          renderProfilePanels();
+          editForm.hidden = true;
+        });
+      }
+
+      // Edit Avatar upload
+      const editAvatarBtn = document.getElementById('edit-avatar-btn');
+      const avatarFileInput = document.getElementById('avatar-file-input');
+      if (editAvatarBtn && avatarFileInput) {
+        editAvatarBtn.addEventListener('click', () => avatarFileInput.click());
+        avatarFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            await FolioApp.updateCurrentProfile({ avatar: String(reader.result || '') });
+            renderProfileHeader();
+            renderProfilePanels();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

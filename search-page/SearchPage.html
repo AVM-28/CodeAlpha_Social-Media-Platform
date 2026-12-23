@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SearchPage — Folio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/folio.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] max-w-[1240px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-[240px_minmax(0,620px)_300px] justify-center gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navigation Rail -->
+    <aside class="hidden lg:flex flex-col justify-between py-gutter-lg sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md" data-design-text-token="headline-md">F</span>
+          <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Folio</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../search-page/SearchPage.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Search</span>
+          </a>
+          <a href="../profile-page/ProfilePage.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+
+        <a href="../home-page/HomePage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">New post</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../profile-page/ProfilePage.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Clara Vance avatar" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant bg-light-surface-container shrink-0">
+            <img data-rail-user-avatar src="../assets/images/avatar-clara.jpg" alt="Clara Vance" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0">
+            <p data-rail-user-name class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Clara Vance</p>
+            <p data-rail-user-handle class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@claravance</p>
+          </div>
+        </a>
+        <a href="../login/Login.html" data-logout-link class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Switch account</a>
+      </div>
+    </aside>
+
+    <!-- Main Search Column -->
+    <main class="py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Mobile Top Bar -->
+      <header class="flex lg:hidden items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+        <a href="../home-page/HomePage.html" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md">F</span>
+          <span class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Folio</span>
+        </a>
+        <nav class="flex items-center gap-gutter-md">
+          <a href="../home-page/HomePage.html" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Home</a>
+          <a href="../search-page/SearchPage.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Search</a>
+          <a href="../profile-page/ProfilePage.html" class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Profile</a>
+        </nav>
+      </header>
+
+      <!-- Search Header & Input -->
+      <section class="flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Search</h1>
+
+        <form id="search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-sm focus-within:border-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+          <input id="search-input" type="search" aria-label="Search posts, people, and topics" placeholder="Search posts, people, or #topics..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="ml-gutter-sm text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Search</span>
+          </button>
+        </form>
+
+        <!-- Search Filter Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Search categories" class="flex items-center border-b border-light-outline-variant gap-gutter-lg">
+            <button role="tab" aria-selected="true" data-search-tab="top" class="search-tab pb-gutter-sm border-b-2 border-light-primary text-light-on-surface">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Top</span>
+            </button>
+            <button role="tab" aria-selected="false" data-search-tab="people" class="search-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">People</span>
+            </button>
+            <button role="tab" aria-selected="false" data-search-tab="media" class="search-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Media</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trending Topic Cards -->
+      <section id="topics-section" aria-label="Featured topics" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Explore topics</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <button type="button" data-topic-query="#AnalogFilm" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="topic-chip text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">#AnalogFilm</h3>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">1.4k posts</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">35mm stills, darkroom notes, and weekend matinee picks.</p>
+          </button>
+
+          <button type="button" data-topic-query="#Ceramics" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="topic-chip text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">#Ceramics</h3>
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">890 posts</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Wheel-thrown stoneware, kiln openings, and studio shelves.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- People Results -->
+      <section id="people-section" aria-label="People" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">People</h2>
+        <div id="people-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+          <div class="searchable-item p-gutter-md flex items-center justify-between gap-gutter-md" data-search-text="sana patel @sanapatel editorial designer book clubs">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-sana.svg" alt="Sana Patel" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Sana Patel</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@sanapatel</p>
+                <p class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">Editorial designer &amp; weekend book club host.</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@sanapatel" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-lg">Follow</button>
+          </div>
+
+          <div class="searchable-item p-gutter-md flex items-center justify-between gap-gutter-md" data-search-text="julian mercer @julianmercer bookshop translated fiction">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-julian.jpg" alt="Julian Mercer" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Julian Mercer</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@julianmercer</p>
+                <p class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">Neighborhood bookseller. Translated fiction &amp; essays.</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@julianmercer" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-lg">Follow</button>
+          </div>
+
+          <div class="searchable-item p-gutter-md flex items-center justify-between gap-gutter-md" data-search-text="marcus klein @marcusk 35mm projectionist analog cinema">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-marcus.svg" alt="Marcus Klein" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Marcus Klein</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@marcusk</p>
+                <p class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">35mm projectionist &amp; analog cinema archivist.</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@marcusk" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0" data-design-text-token="label-lg">Following</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Matching Posts / Media -->
+      <section id="posts-section" aria-label="Posts" class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Matching posts</h2>
+        <div id="search-posts-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <!-- Quiet Right Discovery Rail -->
+    <aside class="hidden lg:flex flex-col gap-gutter-lg py-gutter-lg sticky top-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <section aria-label="Who to follow" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Who to follow</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-sana.svg" alt="Sana Patel" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Sana Patel</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@sanapatel</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@sanapatel" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Follow</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-julian.jpg" alt="Julian Mercer" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Julian Mercer</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@julianmercer</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@julianmercer" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Follow</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="../assets/images/avatar-marcus.svg" alt="Marcus Klein" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Marcus Klein</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">@marcusk</p>
+              </div>
+            </div>
+            <button type="button" data-follow-handle="@marcusk" class="follow-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0" data-design-text-token="label-md">Following</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="../assets/js/folio.js"></script>
+  <script>
+    (async function () {
+      if (!FolioApp.requireAuth()) return;
+      const searchPostsList = document.getElementById('search-posts-list');
+      const searchInput = document.getElementById('search-input');
+      const searchForm = document.getElementById('search-form');
+      let currentTab = 'top';
+
+      function renderSearchPosts() {
+        const state = FolioApp.getState();
+        searchPostsList.innerHTML = '';
+        // Show Ceramics post first by default when no query, plus all other posts
+        const ordered = [...state.posts].sort((a, b) => (b.searchOnly ? 1 : 0) - (a.searchOnly ? 1 : 0));
+        ordered.forEach((post) => {
+          if (currentTab === 'media' && !post.image) return;
+          searchPostsList.appendChild(FolioApp.renderPostCard(post));
+        });
+      }
+
+      function applySearchFilter(query) {
+        const q = query.trim().toLowerCase();
+        document.querySelectorAll('.searchable-item').forEach((item) => {
+          const haystack = (item.dataset.searchText || '').toLowerCase();
+          item.hidden = q.length > 0 && !haystack.includes(q);
+        });
+      }
+
+      await FolioApp.init();
+      FolioApp.syncRailUser();
+      renderSearchPosts();
+      ['@sanapatel', '@marcusk', '@julianmercer'].forEach((h) => FolioApp.syncFollowButtons(h));
+      FolioApp.bindGlobalPostActions();
+
+      // Check URL query param (?q=...)
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ && searchInput) {
+        searchInput.value = initialQ;
+        applySearchFilter(initialQ);
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => applySearchFilter(e.target.value));
+      }
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          applySearchFilter(searchInput.value);
+        });
+      }
+
+      document.querySelectorAll('.topic-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const q = chip.dataset.topicQuery || '';
+          if (searchInput) {
+            searchInput.value = q;
+            applySearchFilter(q);
+          }
+        });
+      });
+
+      document.querySelectorAll('.search-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.search-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'text-light-on-surface');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-light-primary', 'text-light-on-surface');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+
+          currentTab = tab.dataset.searchTab || 'top';
+          const peopleSec = document.getElementById('people-section');
+          const postsSec = document.getElementById('posts-section');
+          const topicsSec = document.getElementById('topics-section');
+          if (currentTab === 'people') {
+            peopleSec.hidden = false;
+            postsSec.hidden = true;
+            topicsSec.hidden = true;
+          } else if (currentTab === 'media') {
+            peopleSec.hidden = true;
+            postsSec.hidden = false;
+            topicsSec.hidden = true;
+          } else {
+            peopleSec.hidden = false;
+            postsSec.hidden = false;
+            topicsSec.hidden = false;
+          }
+          renderSearchPosts();
+          applySearchFilter(searchInput ? searchInput.value : '');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

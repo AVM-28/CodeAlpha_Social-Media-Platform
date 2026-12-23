@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141E36"/>
+      <stop offset="65%" stop-color="#273459"/>
+      <stop offset="100%" stop-color="#3E2A47"/>
+    </linearGradient>
+    <radialGradient id="neonGlow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#FF5C77" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FF5C77" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#dusk)"/>
+  <circle cx="400" cy="210" r="240" fill="url(#neonGlow)"/>
+  <!-- Building facade -->
+  <rect x="140" y="70" width="520" height="350" fill="#181922"/>
+  <rect x="180" y="250" width="440" height="170" fill="#101218"/>
+  <!-- Marquee sign -->
+  <rect x="190" y="130" width="420" height="100" rx="10" fill="#FAF6ED" stroke="#D70040" stroke-width="6"/>
+  <rect x="204" y="144" width="392" height="72" rx="4" fill="none" stroke="#004E9F" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="400" y="176" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="#1A1B1F" letter-spacing="4">HOLLYWOOD</text>
+  <text x="400" y="204" text-anchor="middle" font-family="monospace" font-size="14" fill="#D70040" letter-spacing="2">35MM · PARIS, TEXAS</text>
+  <!-- Warm streetlamp glow -->
+  <rect x="250" y="280" width="90" height="140" fill="#FFCB77" opacity="0.16"/>
+  <rect x="460" y="280" width="90" height="140" fill="#FFCB77" opacity="0.16"/>
+</svg>
